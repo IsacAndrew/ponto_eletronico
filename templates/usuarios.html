@@ -202,7 +202,7 @@
                 <footer class="acoes-edicao">
                     <a class="botao-cancelar" href="{{ url_for('usuarios.exibir_usuarios', filtro=filtro_atual, busca=busca) }}">Cancelar</a>
                     <a class="botao-excluir-link" href="{{ url_for('usuarios.excluir_usuario', usuario_id=usuario_edicao.id, filtro=filtro_atual, busca=busca) }}">Excluir acesso</a>
-                    {% if conta_suporte and not modo_visualizacao %}
+                    {% if not modo_visualizacao and (conta_suporte or tipo_conta == 'Administração') %}
                         <form method="post" action="{{ url_for('usuarios.redefinir_senha', usuario_id=usuario_edicao.id, filtro=filtro_atual, busca=busca) }}">
                             <button class="botao-redefinir" type="submit">Redefinir senha</button>
                         </form>

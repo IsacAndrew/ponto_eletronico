@@ -589,7 +589,7 @@ def excluir_jornada(usuario_id, dia):
 
 
 @rota_usuarios.route("/usuarios/<int:usuario_id>/redefinir-senha", methods=["POST"])
-@exigir_tipos_conta("Suporte")
+@exigir_tipos_conta("Suporte", "Administração")
 def redefinir_senha(usuario_id):
     filtro = request.values.get("filtro", "nome")
     busca = request.values.get("busca", "").strip()
